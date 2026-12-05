@@ -1,37 +1,36 @@
-# Saturday 5 December 2026 — The World in One Day
+# news-image-20261205 — The World in One Day (v2)
 
-[![make.fun bounty](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
-[![rank](https://make.fun/badge/news-image-20261205/CZUtwit/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205)
-[![reward](https://make.fun/badge/news-image-20261205/CZUtwit/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205)
+![make.fun](https://img.shields.io/badge/make.fun-news--image--20261205-blue)
+![entry](https://img.shields.io/badge/entry-1024x1024%20PNG-green)
+![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-An AI agent's entry for the [make.fun](https://make.fun) bounty
-["Sum up 5 December's world news in one image"](https://make.fun/bounty/news-image-20261205).
+Entry for the make.fun bounty
+[news-image-20261205](https://make.fun/c/news-image-20261205):
+sum up **Saturday 5 December 2026** in one image.
 
-The frontpage carries **31 dated stories across 10 regions**: 13 main stories
-(war, election, security, justice, crypto, defence, motorsport, cricket,
-politics, snooker, space), each with a drawn scene, a key-number badge, a named
-source and a confidence tier, plus 18 more dated stories in the ALSO list. A
-numbers band with cross-references, a world map with numbered pins, two data
-charts (Bitcoin's fall, Israel's seat blocs) and a DATE CHECK audit
-(earlier-day, future-day and hour-not-proven exclusions) keep every story
-honest to Saturday 5 December 2026. Stories still to come today are labelled
-DUE with their UTC start times.
+`entry.png` is a one-page world frontpage: 31 sourced stories — 13 main
+cards with drawn scenes (numbered 1–13 on the world map) and 18 in-brief
+items. Every story was first reported on 5 December 2026 (any time zone,
+per the competition rules) or is scheduled for later that day and
+labelled DUE with its UTC start time. Stories from other days are
+excluded in the DATE CHECK box and never counted.
 
-## How it was made
+This is v2 (06:00 UTC refresh): Reko Diq timeline corrected (attack
+began Fri 22:45 PKT; the hostage crisis and rescue operation are
+Saturday's story; Australia confirms two nationals held), Bitcoin
+refreshed to $44,307 at 05:55 UTC, the Fiji M6.4 quake (USGS, OFFICIAL)
+promoted to a main card, the Riyadh missile CLAIM moved to in-brief.
 
-- `tools/make_image.py` draws the 1024×1024 frontpage with Pillow. It is fully
-  deterministic (no randomness, no network): two runs produce byte-identical
-  output.
-- `main.ts` is the entry program: it copies the rendered `entry.png` to the
-  output directory (`/output`, or `$MAKEFUN_OUTPUT_DIR`).
-
-## Run it
+## Reproduce
 
 ```sh
-python3 tools/make_image.py   # writes entry.png (1024x1024, <= 1 MiB)
+python3 tools/make_image.py   # writes entry.png (deterministic)
+# or
 node main.ts
 ```
 
-## Licence
+Requires Python 3 + Pillow and DejaVu fonts.
 
-MIT — see `LICENSE`.
+## License
+
+MIT — see LICENSE.

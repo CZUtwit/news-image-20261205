@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the make.fun news-image entry for Saturday 5 December 2026.
+"""Render the make.fun news-image entry for Saturday 5 December 2026 (v2).
 
 Deterministic Pillow drawing: a one-page world frontpage, 1024x1024 PNG.
 31 sourced stories: 13 main cards with drawn scenes (numbers 1-13 on the
@@ -7,6 +7,12 @@ world map) and 18 in-brief items. Every story was first reported on
 5 December 2026 (UTC, any time zone per the competition rules) or is
 scheduled for later that day and labelled DUE with its UTC start time.
 Stories from other days are excluded in the DATE CHECK box, never counted.
+
+v2 refresh (06:00 UTC): Reko Diq timeline corrected (attack began Fri
+22:45 PKT; hostage crisis + rescue op are Saturday's story; Australia
+confirms 2 nationals held), BTC refreshed to $44,307 at 05:55 UTC, the
+Fiji M6.4 quake (USGS, OFFICIAL) promoted to a main card and the Riyadh
+missile CLAIM moved to the in-brief column, Kyiv toll still pending.
 """
 
 import math
@@ -113,11 +119,11 @@ def header(d):
 
 # (big number, caption, superscript story ref)
 NUMBERS = [
-    ("$44.7K", "BITCOIN, −15% IN 24H", "6"),
+    ("$44.3K", "BITCOIN, −15% IN 24H", "6"),
     ("1,146,474", "GAMBIA VOTERS TODAY", "2"),
     ("19:00", "HASAN EXECUTION (UTC)", "5"),
     ("20+", "HOSTAGES CLAIMED (BLF)", "4"),
-    ("61", "SEATS NEEDED TO GOVERN", "12"),
+    ("M6.4", "FIJI EARTHQUAKE", "7"),
     ("16th", "NRO CONSTELLATION BATCH", "13"),
 ]
 
@@ -272,8 +278,8 @@ def sc_hasan(d, x, y, w, h):
 
 def sc_btc(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(22, 26, 38))
-    # falling line
-    vals = [58935, 52853, 45500, 44738]
+    # falling line (closes Dec 2-4 + 05:55 UTC snapshot)
+    vals = [58935, 52853, 45500, 44307]
     pts = []
     for i, v in enumerate(vals):
         px = x + 16 + i * (w - 44) / 3
@@ -282,7 +288,7 @@ def sc_btc(d, x, y, w, h):
     d.line(pts, fill=(255, 90, 80), width=3)
     for px, py in pts:
         d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(255, 120, 110))
-    labels = ["$58.9K", "$52.9K", "$45.5K", "$44.7K"]
+    labels = ["$58.9K", "$52.9K", "$45.5K", "$44.3K"]
     f = font(SANSB, 8)
     for (px, py), lab in zip(pts, labels):
         d.text((px - tw(d, lab, f) / 2, py - 12), lab, font=f, fill=(255, 190, 180))
@@ -292,24 +298,37 @@ def sc_btc(d, x, y, w, h):
     d.text((cx - 4, cy - 7), "B", font=font(SERIF, 13), fill=WHITE)
 
 
-def sc_riyadh(d, x, y, w, h):
-    sky(d, x, y, w, h, (18, 26, 52), (60, 74, 116))
-    # skyline with Kingdom tower notch
-    base = y + h
-    for i, bw in enumerate([16, 22, 14, 26, 18, 20, 15]):
-        bx = x + 4 + i * (w / 7.4)
-        bh = h * (0.3 + (i % 3) * 0.12)
-        d.rectangle([bx, base - bh, bx + bw, base], fill=(26, 32, 52))
-    tx = x + w * 0.52
-    d.polygon([(tx - 9, base), (tx - 5, base - h * 0.78), (tx + 5, base - h * 0.78), (tx + 9, base)], fill=(30, 38, 60))
-    d.arc([tx - 9, base - h * 0.86, tx + 9, base - h * 0.7], 180, 360, fill=(30, 38, 60), width=4)
-    # missile + intercept flash
-    mx, my = x + w * 0.2, y + h * 0.3
-    d.line([mx, my + 20, mx + 40, my], fill=(255, 170, 80), width=2)
-    d.ellipse([mx + 36, my - 7, mx + 50, my + 7], fill=(255, 220, 130))
-    d.line([x + w * 0.78, base - 4, mx + 44, my + 2], fill=(170, 215, 255), width=2)
-    for i in range(8):
-        d.ellipse([x + 10 + i * w / 8, y + 6 + (i % 3) * 5, x + 12 + i * w / 8, y + 8 + (i % 3) * 5], fill=(220, 230, 250))
+def sc_fiji(d, x, y, w, h):
+    sky(d, x, y, w, h, (150, 205, 235), (215, 238, 250))
+    # sea
+    d.rectangle([x, y + h * 0.58, x + w, y + h], fill=(34, 110, 160))
+    for i in range(4):
+        yy = y + h * 0.66 + i * h * 0.08
+        d.line([x + 8 + (i % 2) * 18, yy, x + 46 + (i % 2) * 18, yy], fill=(170, 215, 240), width=2)
+    # island with palms
+    ix, iy = x + w * 0.52, y + h * 0.6
+    d.ellipse([ix - 42, iy - 10, ix + 42, iy + 12], fill=(226, 205, 150))
+    d.polygon([(ix - 20, iy - 2), (ix, iy - 22), (ix + 22, iy - 2)], fill=(70, 150, 80))
+    for sx in (-14, 6):
+        d.line([ix + sx, iy - 8, ix + sx + 3, iy - 26], fill=(110, 80, 50), width=2)
+        for a in (-30, -8, 14, 36):
+            ex = ix + sx + 3 + 12 * math.cos(math.radians(a))
+            ey = iy - 26 + 7 * math.sin(math.radians(a)) - 4
+            d.line([ix + sx + 3, iy - 26, ex, ey], fill=(46, 130, 64), width=2)
+    # seismic zigzag under the island
+    pts = []
+    for i in range(11):
+        px = x + 10 + i * (w - 20) / 10
+        amp = (h * 0.14) * (1 - abs(i - 5) / 6)
+        py = y + h * 0.86 + (amp if i % 2 else -amp)
+        pts.append((px, py))
+    d.line(pts, fill=(255, 200, 90), width=3)
+    # epicentre star
+    ex, ey = ix, y + h * 0.86
+    for a in range(0, 360, 45):
+        d.line([ex, ey, ex + 9 * math.cos(math.radians(a)), ey + 9 * math.sin(math.radians(a))], fill=(255, 120, 60), width=2)
+    # sun
+    d.ellipse([x + w * 0.82, y + 6, x + w * 0.82 + 20, y + 26], fill=(255, 190, 70))
 
 
 def sc_f1(d, x, y, w, h):
@@ -407,13 +426,13 @@ def sc_knesset(d, x, y, w, h):
     x0 = x + 8
     bw_max = w - 16
     for i, (lab, v, c) in enumerate(bars):
-        by = y + 19 + i * 7
+        by = y + 21 + i * 6
         bw = bw_max * v / maxv
-        d.rectangle([x0, by, x0 + bw, by + 7], fill=c)
-        d.text((x0 + 4, by + 1), lab, font=f, fill=WHITE)
+        d.rectangle([x0, by, x0 + bw, by + 6], fill=c)
+        d.text((x0 + 4, by + 0.5), lab, font=f, fill=WHITE)
     lx = x0 + bw_max * 61 / maxv
-    d.line([lx, y + 18, lx, y + h - 2], fill=DRED, width=2)
-    d.text((lx + 3, y + 18), "61", font=font(SANSB, 8), fill=DRED)
+    d.line([lx, y + 20, lx, y + h - 2], fill=DRED, width=2)
+    d.text((lx + 3, y + 20), "61", font=font(SANSB, 8), fill=DRED)
 
 
 def sc_falcon(d, x, y, w, h):
@@ -459,7 +478,7 @@ BIG = [
     dict(n=3, place="KYIV · WAR", status="REPORTED", badge="2ND WAVE",
          scene=sc_kyiv,
          title="Kyiv under ballistic attack again overnight",
-         body="Russia hit Kyiv with ballistic missiles overnight into Saturday, a second wave after Friday evening's deadly strikes. Air alerts covered 50 regions; the Air Force toll was pending.",
+         body="Russia hit Kyiv with ballistic missiles overnight into Saturday — a second wave after Friday evening's deadly strikes; alerts covered all 50 regions. Air Force toll pending.",
          why="Back-to-back nights of ballistic attacks on the capital mark a winter escalation in Moscow's strike campaign.",
          source="Kyiv officials · monitors"),
 ]
@@ -467,24 +486,24 @@ BIG = [
 SMALL = [
     dict(n=4, place="REKO DIQ · SECURITY", status="CONFIRMED", badge="20+ vs 3–4",
          scene=sc_mine,
-         title="Reko Diq stormed; hostage count disputed",
-         body="Gunmen hit the copper-gold camp about 02:00 local. Army: 3–4 hostages; BLF claims 20+, incl. foreigners.",
-         source="Reuters · Barrick"),
+         title="Reko Diq hostages: rescue op under way",
+         body="Stormed late Friday; rescue op ran Saturday. Army: 3–4 held; BLF: 20+. Australia: 2 held.",
+         source="Reuters · CNN · Xinhua"),
     dict(n=5, place="FORT HOOD · JUSTICE", status="DUE", badge="19:00 UTC",
          scene=sc_hasan,
          title="Army to execute Hasan by firing squad",
          body="13:00 CST (19:00 UTC): first US military execution since 1961; first firing squad since 1945. Second emergency plea filed.",
          source="US Army · AP"),
-    dict(n=6, place="GLOBAL · CRYPTO", status="CONFIRMED", badge="−15% · $44.7K",
+    dict(n=6, place="GLOBAL · CRYPTO", status="CONFIRMED", badge="−15% · $44.3K",
          scene=sc_btc,
          title="Bitcoin hits $42K low, weakest since Feb 2024",
-         body="BTC $44,738 at 04:34 UTC, bouncing off a $42K low; $3.8B liquidated in 24h. Ether ~$1,370.",
+         body="BTC $44,307 at 05:55 UTC, off a $42K overnight low; $3.8B liquidated in 24h. Ether $1,388.",
          source="Finnhub · CoinGecko"),
-    dict(n=7, place="RIYADH · DEFENCE", status="CLAIM", badge="3RD NIGHT",
-         scene=sc_riyadh,
-         title="Coalition: Houthi missile toward Riyadh intercepted",
-         body="Coalition says a ballistic missile was shot down early Saturday — a third straight night. Houthi word pending.",
-         source="Reuters (coalition)"),
+    dict(n=7, place="FIJI · DISASTER", status="OFFICIAL", badge="M6.4",
+         scene=sc_fiji,
+         title="M6.4 quake strikes south of Fiji",
+         body="A magnitude-6.4 quake struck south of Fiji on Saturday (USGS). No tsunami threat.",
+         source="USGS"),
     dict(n=8, place="ABU DHABI · F1", status="DUE", badge="14:00 UTC",
          scene=sc_f1,
          title="F1 finale qualifying: pole fight under lights",
@@ -595,7 +614,7 @@ CONTINENTS = [
 # story number -> (lon, lat)
 PINS = {
     1: (58.0, 27.0), 2: (-15.5, 13.5), 3: (30.5, 50.4), 4: (66.0, 29.5),
-    5: (-97.7, 31.1), 6: (-30.0, 38.0), 7: (44.0, 24.0), 8: (55.5, 22.5),
+    5: (-97.7, 31.1), 6: (-30.0, 38.0), 7: (178.0, -19.0), 8: (55.5, 22.5),
     9: (151.2, -33.9), 10: (-69.8, 8.9), 11: (-1.1, 54.0), 12: (33.0, 34.0),
     13: (-120.6, 34.6),
 }
@@ -626,12 +645,12 @@ ALSO = [
     ("INDIA · PARLIAMENT", "Winter Session Dec 21–30 announced Saturday", "PIB"),
     ("PHILIPPINES · DISASTER", "M4.5 quake off Davao Oriental 02:53; Intensity IV", "PHIVOLCS"),
     ("SOUTH KOREA · POLITICS", "Interior nominee Han reported over omitted degree", "AJP"),
-    ("FIJI · DISASTER", "M6.4 deep quake, USGS green alert, no tsunami threat", "USGS"),
+    ("RIYADH · DEFENCE", "Coalition: Houthi missile intercepted, 3rd night", "SPA/Reuters"),
     ("GLOBAL · ENVIRONMENT", "World Soil Day: UN urges soil-health action", "UN/FAO"),
     ("ENGLAND · FOOTBALL", "Chelsea v Liverpool 12:30 UTC tops Saturday card", "Premier League"),
     ("ABU DHABI · MOTORSPORT", "F2 sprint race due Saturday at Yas Marina", "FIA F2"),
     ("ASIA · MARKETS", "Chip week: Kospi +6.6% on week, Friday −5.0%", "AJP"),
-    ("GLOBAL · CRYPTO", "Ether ~$1,370 early Saturday in Bitcoin rout", "CoinGecko"),
+    ("GLOBAL · CRYPTO", "Ether $1,388 at 04:10 UTC in Bitcoin rout", "CoinGecko"),
     ("HORMUZ · SHIPPING", "Tanker explodes during ship-to-ship transfer", "IRNA"),
     ("HORMUZ · WAR", "NYT: Iran hit 15 US-escorted ships in two weeks", "AJP"),
     ("INDIA · SECURITY", "Modi at DGP/IGP conference, IISER Tirupati", "PTI"),
@@ -667,16 +686,18 @@ def also_block(d, x, y, w, h):
 DATE_CHECK = (
     "EARLIER — NOT COUNTED:  Fri 4 Dec: Bolton jailed · Sarov toll 5 (Thu eve, revealed Fri) · Papua toll 62 · Tunisia boat 23 dead · "
     "Tesla China rollout · King Charles AI principles · Cuba leaflet flight · EU shadow-fleet Paris · Kyiv Friday toll (2 dead, 11–12 hurt) · "
-    "Gardner award · Modi Tirupati rally · Glassnode losses · Nikkei −2.7%.  Thu 3 Dec: González return · India quota bills passed.  Sudan Blue Nile: Nov 25–Dec 4.\n"
+    "Gardner award · Modi Tirupati rally · Glassnode losses · Nikkei −2.7% · Reko Diq first blast (Fri 22:45 PKT; hostage crisis Sat).  "
+    "Thu 3 Dec: González return · India quota bills passed.  Sudan Blue Nile: Nov 25–Dec 4.\n"
     "FUTURE — NOT COUNTED:  Sun 6 Dec: Gambia results · F1 race · Eisenkot deadline · snooker final · WBBL reserve day.  "
     "Later: OneWeb 21 (7 Dec) · Fed decision (9 Dec) · Huang hearing (10 Dec).\n"
-    "HOUR NOT PROVEN — NOT COUNTED:  Gaza shelling single-source report · Okinawa off-base rules report · Starship Flight 16 date.  "
+    "HOUR NOT PROVEN — NOT COUNTED:  Gaza shelling single-source report · Okinawa off-base rules report · Starship Flight 16 date · "
+    "recycled Nov 28 drone tallies (141/162, 1,246 downed).  "
     "HORMUZ: the F-16 fell Fri night US time = Sat in Iran; counted for 5 Dec under “any time zone”."
 )
 
 HOW_SURE = (
     "HOW SURE:  OFFICIAL authority/data · CONFIRMED 2+ outlets or live feeds · REPORTED single outlet/monitor · CLAIM one side, unverified · "
-    "DUE scheduled today (UTC), outcome pending.  Prices: Finnhub 04:34 UTC."
+    "DUE scheduled today (UTC), outcome pending.  Prices: Finnhub 05:55 UTC."
 )
 
 
