@@ -456,12 +456,12 @@ BIG = [
          body="Polls 08:00–17:00 GMT at 1,773 stations; 1,146,474 voters drop a marble into a candidate's drum. Barrow faces Darboe and Bensouda; results due Sunday.",
          why="A decade after Jammeh, a third-term bid tests whether Gambia's transition holds.",
          source="IEC Gambia · Reuters"),
-    dict(n=3, place="KYIV · WAR", status="REPORTED", badge="OVERNIGHT STRIKE",
+    dict(n=3, place="KYIV · WAR", status="REPORTED", badge="2ND WAVE",
          scene=sc_kyiv,
-         title="Russia rains missiles and drones on Ukraine overnight",
-         body="Tu-160s launched Kh-101s about 00:00 UTC, joined by ballistic missiles and Geran-5 drones in a combined strike into Saturday. Toll still being counted.",
-         why="Deep into the war's fourth winter, Moscow's strike tempo is not easing.",
-         source="Ukrainian monitors · Reuters"),
+         title="Kyiv under ballistic attack again overnight",
+         body="Russia hit Kyiv with ballistic missiles overnight into Saturday, a second wave after Friday evening's deadly strikes. Air alerts covered 50 regions; the Air Force toll was pending.",
+         why="Back-to-back nights of ballistic attacks on the capital mark a winter escalation in Moscow's strike campaign.",
+         source="Kyiv officials · monitors"),
 ]
 
 SMALL = [
