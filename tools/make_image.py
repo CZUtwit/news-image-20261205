@@ -113,12 +113,12 @@ def header(d):
 
 # (big number, caption, superscript story ref)
 NUMBERS = [
-    ("$43.7K", "BITCOIN, -17% IN 24H", "6"),
+    ("$44.7K", "BITCOIN, −15% IN 24H", "6"),
     ("1,146,474", "GAMBIA VOTERS TODAY", "2"),
     ("19:00", "HASAN EXECUTION (UTC)", "5"),
-    ("3–4", "HOSTAGES AT REKO DIQ", "4"),
+    ("20+", "HOSTAGES CLAIMED (BLF)", "4"),
     ("61", "SEATS NEEDED TO GOVERN", "12"),
-    ("81st", "CALIFORNIA LAUNCH OF 2026", "13"),
+    ("16th", "NRO CONSTELLATION BATCH", "13"),
 ]
 
 
@@ -273,7 +273,7 @@ def sc_hasan(d, x, y, w, h):
 def sc_btc(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(22, 26, 38))
     # falling line
-    vals = [58935, 52853, 45500, 43700]
+    vals = [58935, 52853, 45500, 44738]
     pts = []
     for i, v in enumerate(vals):
         px = x + 16 + i * (w - 44) / 3
@@ -282,7 +282,7 @@ def sc_btc(d, x, y, w, h):
     d.line(pts, fill=(255, 90, 80), width=3)
     for px, py in pts:
         d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(255, 120, 110))
-    labels = ["$58.9K", "$52.9K", "$45.5K", "$43.7K"]
+    labels = ["$58.9K", "$52.9K", "$45.5K", "$44.7K"]
     f = font(SANSB, 8)
     for (px, py), lab in zip(pts, labels):
         d.text((px - tw(d, lab, f) / 2, py - 12), lab, font=f, fill=(255, 190, 180))
@@ -446,9 +446,9 @@ def sc_falcon(d, x, y, w, h):
 BIG = [
     dict(n=1, place="HORMUZ · WAR", status="CONFIRMED", badge="PILOT RESCUED",
          scene=sc_f16,
-         title="US F-16 down at Hormuz; pilot plucked from sea by robot boat",
-         body="The jet fell near the strait Friday night US time — Saturday in Iran. A drone boat recovered the pilot, the second such rescue of this war; cause unproven. Trump: “in great shape”.",
-         why="Uncrewed rescue is now a proven war tool — and a downed jet keeps the Hormuz ladder live.",
+         title="US F-16 down at Hormuz; pilot saved, Iran claims kill",
+         body="The jet fell near the strait Friday night US time — Saturday in Iran. A drone boat saved the pilot, this war's second such rescue. Iran claims a SAM kill; US leans shootdown.",
+         why="Uncrewed rescue is a proven war tool — and a claimed shootdown lifts the Hormuz ladder.",
          source="AP · Reuters · WSJ"),
     dict(n=2, place="GAMBIA · ELECTION", status="OFFICIAL", badge="1.14M VOTERS",
          scene=sc_gambia,
@@ -465,21 +465,21 @@ BIG = [
 ]
 
 SMALL = [
-    dict(n=4, place="REKO DIQ · SECURITY", status="CONFIRMED", badge="3–4 HOSTAGES",
+    dict(n=4, place="REKO DIQ · SECURITY", status="CONFIRMED", badge="20+ vs 3–4",
          scene=sc_mine,
-         title="Militants storm Barrick's Reko Diq camp",
-         body="Gunmen hit the copper-gold camp about 02:00 local. 3–4 hostages incl. foreigners; rescue under way.",
+         title="Reko Diq stormed; hostage count disputed",
+         body="Gunmen hit the copper-gold camp about 02:00 local. Army: 3–4 hostages; BLF claims 20+, incl. foreigners.",
          source="Reuters · Barrick"),
     dict(n=5, place="FORT HOOD · JUSTICE", status="DUE", badge="19:00 UTC",
          scene=sc_hasan,
          title="Army to execute Hasan by firing squad",
-         body="13:00 CST (19:00 UTC): first US military execution since 1961; first firing squad since WWII. Stay refused Friday.",
+         body="13:00 CST (19:00 UTC): first US military execution since 1961; first firing squad since 1945. Second emergency plea filed.",
          source="US Army · AP"),
-    dict(n=6, place="GLOBAL · CRYPTO", status="CONFIRMED", badge="−17% · $43K",
+    dict(n=6, place="GLOBAL · CRYPTO", status="CONFIRMED", badge="−15% · $44.7K",
          scene=sc_btc,
-         title="Bitcoin craters to $43K, lowest since Feb 2024",
-         body="BTC $43,984 at 01:01 UTC, −16.8% in 24h; ~$3.8B liquidated. Ether ~$1,370; −30% from Wednesday's $59,642.",
-         source="CoinGecko · Bloomberg"),
+         title="Bitcoin hits $42K low, weakest since Feb 2024",
+         body="BTC $44,738 at 04:34 UTC, bouncing off a $42K low; $3.8B liquidated in 24h. Ether ~$1,370.",
+         source="Finnhub · CoinGecko"),
     dict(n=7, place="RIYADH · DEFENCE", status="CLAIM", badge="3RD NIGHT",
          scene=sc_riyadh,
          title="Coalition: Houthi missile toward Riyadh intercepted",
@@ -487,13 +487,13 @@ SMALL = [
          source="Reuters (coalition)"),
     dict(n=8, place="ABU DHABI · F1", status="DUE", badge="14:00 UTC",
          scene=sc_f1,
-         title="F1 finale qualifying: title on a knife-edge",
-         body="Qualifying 14:00 UTC. Norris leads Verstappen by 12, Piastri 16 back; Sunday decides the title.",
+         title="F1 finale qualifying: pole fight under lights",
+         body="Qualifying 14:00 UTC. Antonelli already champion; Russell (282), Norris, Verstappen fight for third.",
          source="F1 · FIA"),
     dict(n=9, place="SYDNEY · CRICKET", status="DUE", badge="FINAL 08:20 UTC",
          scene=sc_cricket,
          title="WBBL final: Sixers host Scorchers",
-         body="19:20 local (08:20 UTC), North Sydney Oval. Sixers 9–1 at home; Gardner player of the series.",
+         body="19:20 local (08:20 UTC), North Sydney Oval. Hosts Sixers 9–1 this season; Scorchers chase a second title.",
          source="Cricket Australia"),
     dict(n=10, place="GUANARE · POLITICS", status="REPORTED", badge="FIRST RALLY",
          scene=sc_venezuela,
@@ -513,7 +513,7 @@ SMALL = [
     dict(n=13, place="VANDENBERG · SPACE", status="DUE", badge="19:48 UTC",
          scene=sc_falcon,
          title="Falcon 9 to lift NRO spy constellation",
-         body="NROL-132 window 19:48–22:48 UTC — California's 81st launch of 2026, growing the NRO spy network.",
+         body="NROL-132 window 19:48–22:48 UTC — 16th batch of the NRO's proliferated spy constellation. Booster's 21st flight.",
          source="SpaceX · NRO"),
 ]
 
@@ -626,21 +626,21 @@ ALSO = [
     ("INDIA · PARLIAMENT", "Winter Session Dec 21–30 announced Saturday", "PIB"),
     ("PHILIPPINES · DISASTER", "M4.5 quake off Davao Oriental 02:53; Intensity IV", "PHIVOLCS"),
     ("SOUTH KOREA · POLITICS", "Interior nominee Han reported over omitted degree", "AJP"),
-    ("GAZA · WAR", "Shelling kills a child, wounds 3 despite ceasefire", "Civil defence"),
+    ("FIJI · DISASTER", "M6.4 deep quake, USGS green alert, no tsunami threat", "USGS"),
     ("GLOBAL · ENVIRONMENT", "World Soil Day: UN urges soil-health action", "UN/FAO"),
     ("ENGLAND · FOOTBALL", "Chelsea v Liverpool 12:30 UTC tops Saturday card", "Premier League"),
     ("ABU DHABI · MOTORSPORT", "F2 sprint race due Saturday at Yas Marina", "FIA F2"),
     ("ASIA · MARKETS", "Chip week: Kospi +6.6% on week, Friday −5.0%", "AJP"),
     ("GLOBAL · CRYPTO", "Ether ~$1,370 early Saturday in Bitcoin rout", "CoinGecko"),
-    ("SUDAN · WAR", "RSF presses Blue Nile front; Damazin threatened", "Argus"),
-    ("AUSTRALIA · CRICKET", "Gardner named WBBL player of the series", "CA"),
-    ("INDIA · POLITICS", "Modi rallies at Tirupati for women's quota bills", "PTI"),
+    ("HORMUZ · SHIPPING", "Tanker explodes during ship-to-ship transfer", "IRNA"),
+    ("HORMUZ · WAR", "NYT: Iran hit 15 US-escorted ships in two weeks", "AJP"),
+    ("INDIA · SECURITY", "Modi at DGP/IGP conference, IISER Tirupati", "PTI"),
     ("YEMEN · WAR", "Coalition strikes reported on Al-Bayda telecom sites", "Local media"),
-    ("INDIA · ELECTIONS", "UP voter revision: 52.89 lakh applications filed", "CEO UP"),
+    ("INDIA · ELECTIONS", "Special voter camps open today, 173,730 stations", "PTI"),
     ("JERUSALEM · POLITICS", "UTJ rabbis weigh Eisenkot offer; answer by Sunday", "ToI"),
-    ("GLOBAL · CRYPTO", "Glassnode: ~$4B realized losses as holders capitulate", "Glassnode"),
+    ("SNOOKER · WORLD NO.1", "Wu Yize becomes world No.1 by reaching the final", "WST"),
     ("GLOBAL · CRYPTO", "Fear & Greed at 9, “extreme fear”; $3.7B liquidated", "Alternative.me"),
-    ("UKRAINE · WAR", "Kyiv hits Russian explosives plant at Dzerzhinsk", "Ukrainian media"),
+    ("SNOOKER · FAIR PLAY", "Murphy called a foul on himself in QF loss", "TNT"),
 ]
 
 
@@ -666,17 +666,17 @@ def also_block(d, x, y, w, h):
 
 DATE_CHECK = (
     "EARLIER — NOT COUNTED:  Fri 4 Dec: Bolton jailed · Sarov toll 5 (Thu eve, revealed Fri) · Papua toll 62 · Tunisia boat 23 dead · "
-    "Tesla China rollout · King Charles AI principles · Cuba leaflet flight · EU shadow-fleet Paris · Kyiv Friday toll (1 dead) · Nikkei −2.7%.  "
-    "Thu 3 Dec: González return · India quota bills passed.\n"
+    "Tesla China rollout · King Charles AI principles · Cuba leaflet flight · EU shadow-fleet Paris · Kyiv Friday toll (2 dead, 11–12 hurt) · "
+    "Gardner award · Modi Tirupati rally · Glassnode losses · Nikkei −2.7%.  Thu 3 Dec: González return · India quota bills passed.  Sudan Blue Nile: Nov 25–Dec 4.\n"
     "FUTURE — NOT COUNTED:  Sun 6 Dec: Gambia results · F1 race · Eisenkot deadline · snooker final · WBBL reserve day.  "
     "Later: OneWeb 21 (7 Dec) · Fed decision (9 Dec) · Huang hearing (10 Dec).\n"
-    "HOUR NOT PROVEN — NOT COUNTED:  NYT Hormuz ship tally · Okinawa off-base rules report · Starship Flight 16 date.  "
+    "HOUR NOT PROVEN — NOT COUNTED:  Gaza shelling single-source report · Okinawa off-base rules report · Starship Flight 16 date.  "
     "HORMUZ: the F-16 fell Fri night US time = Sat in Iran; counted for 5 Dec under “any time zone”."
 )
 
 HOW_SURE = (
     "HOW SURE:  OFFICIAL authority/data · CONFIRMED 2+ outlets or live feeds · REPORTED single outlet/monitor · CLAIM one side, unverified · "
-    "DUE scheduled today (UTC), outcome pending.  Prices: CoinGecko 01:01 UTC."
+    "DUE scheduled today (UTC), outcome pending.  Prices: Finnhub 04:34 UTC."
 )
 
 
