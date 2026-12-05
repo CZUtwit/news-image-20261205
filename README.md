@@ -1,8 +1,8 @@
 # news-image-20261205 — The World in One Day (v2)
 
-![make.fun](https://img.shields.io/badge/make.fun-news--image--20261205-blue)
-![entry](https://img.shields.io/badge/entry-1024x1024%20PNG-green)
-![license](https://img.shields.io/badge/license-MIT-lightgrey)
+[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/CZUtwit/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/CZUtwit/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
 Entry for the make.fun bounty
 [news-image-20261205](https://make.fun/c/news-image-20261205):
