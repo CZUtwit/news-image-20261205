@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Render the make.fun news-image entry for Saturday 5 December 2026 (v2).
+"""Render the make.fun news-image entry for Saturday 5 December 2026 (v3).
 
 Deterministic Pillow drawing: a one-page world frontpage, 1024x1024 PNG.
 31 sourced stories: 13 main cards with drawn scenes (numbers 1-13 on the
 world map) and 18 in-brief items. Every story was first reported on
-5 December 2026 (UTC, any time zone per the competition rules) or is
-scheduled for later that day and labelled DUE with its UTC start time.
-Stories from other days are excluded in the DATE CHECK box, never counted.
+5 December 2026 (any time zone, per the competition rules). Stories from
+other days are excluded in the DATE CHECK box and never counted.
 
-v2 refresh (06:00 UTC): Reko Diq timeline corrected (attack began Fri
-22:45 PKT; hostage crisis + rescue op are Saturday's story; Australia
-confirms 2 nationals held), BTC refreshed to $44,307 at 05:55 UTC, the
-Fiji M6.4 quake (USGS, OFFICIAL) promoted to a main card and the Riyadh
-missile CLAIM moved to the in-brief column, Kyiv toll still pending.
+v3 final edition: the day's scheduled events are results -
+Hasan executed 19:17 UTC, Gambia polls closed, Hadjar maiden pole,
+Sixers one-wicket WBBL title, Chelsea 3-0 Liverpool, Trump and Wu
+into the UK final (Wu new world No.1), Reko Diq siege ended (eight
+hostages killed, 1,000+ evacuated), Kyiv toll five hurt, Bitcoin
+intraday low $40,833, NROL-132 liftoff 21:00 UTC.
 """
 
 import math
@@ -35,8 +35,6 @@ DRED = (140, 24, 24)
 GOLD = (201, 148, 38)
 TEAL = (18, 110, 110)
 GREEN = (34, 120, 70)
-SKY = (120, 180, 225)
-SAND = (226, 199, 148)
 WHITE = (255, 255, 255)
 LINE = (196, 188, 168)
 
@@ -113,18 +111,18 @@ def header(d):
     date = "Saturday 5 December 2026"
     d.text(((W - tw(d, date, f_date)) / 2, 30), date, font=f_date, fill=WHITE)
     f_sub = font(SERIF_R, 16)
-    sub = "US pilot rescued at Hormuz · Gambia votes with marbles · Bitcoin craters · Hasan execution at 19:00"
+    sub = "Hasan executed at Fort Hood · Gambia counts marbles · Trump reaches UK final · Bitcoin $43K"
     d.text(((W - tw(d, sub, f_sub)) / 2, 90), sub, font=f_sub, fill=(246, 214, 160))
 
 
 # (big number, caption, superscript story ref)
 NUMBERS = [
-    ("$44.3K", "BITCOIN, −15% IN 24H", "6"),
-    ("1,146,474", "GAMBIA VOTERS TODAY", "2"),
-    ("19:00", "HASAN EXECUTION (UTC)", "5"),
-    ("20+", "HOSTAGES CLAIMED (BLF)", "4"),
+    ("$40.8K", "BITCOIN INTRADAY LOW", "6"),
+    ("1,000+", "EVACUATED AT REKO DIQ", "4"),
+    ("1961", "FIRST EXECUTION SINCE", "5"),
+    ("1:23.956", "HADJAR POLE LAP", "8"),
     ("M6.4", "FIJI EARTHQUAKE", "7"),
-    ("16th", "NRO CONSTELLATION BATCH", "13"),
+    ("21st", "FLIGHT OF BOOSTER B1088", "13"),
 ]
 
 
@@ -190,21 +188,23 @@ def sc_f16(d, x, y, w, h):
 def sc_gambia(d, x, y, w, h):
     sky(d, x, y, w, h, (255, 214, 140), (255, 240, 205))
     d.ellipse([x + w * 0.78, y + 8, x + w * 0.78 + 30, y + 38], fill=(255, 170, 60))
-    # ground + queue of voters
+    # ground + officials counting marbles at a table
     d.rectangle([x, y + h * 0.72, x + w, y + h], fill=(206, 172, 112))
     for i in range(5):
         px = x + 24 + i * (w * 0.13)
         py = y + h * 0.72
         d.ellipse([px - 5, py - 26, px + 5, py - 16], fill=(60, 42, 30))
         d.rectangle([px - 5, py - 16, px + 5, py], fill=[(178, 34, 34), (18, 110, 110), (201, 148, 38), (20, 48, 92), (34, 120, 70)][i])
-    # ballot drum + marble
+    # ballot drum, lid open for the count
     dx, dy = x + w * 0.72, y + h * 0.52
     d.rectangle([dx - 22, dy, dx + 22, dy + h * 0.22], fill=(178, 34, 34))
     d.rectangle([dx - 22, dy, dx + 22, dy + 6], fill=(140, 24, 24))
-    d.ellipse([dx - 5, dy - 16, dx + 5, dy - 6], fill=(245, 245, 248), outline=(90, 90, 100))
-    # station banner
+    for i in range(4):
+        mx = dx - 12 + i * 8
+        d.ellipse([mx - 3, dy - 10 - (i % 2) * 3, mx + 3, dy - 4 - (i % 2) * 3], fill=(245, 245, 248), outline=(90, 90, 100))
+    # counting banner
     d.rectangle([x + w * 0.58, y + 10, x + w * 0.58 + 64, y + 24], fill=NAVY)
-    d.text((x + w * 0.58 + 6, y + 12), "POLL", font=font(SANSB, 10), fill=WHITE)
+    d.text((x + w * 0.58 + 6, y + 12), "COUNT", font=font(SANSB, 10), fill=WHITE)
 
 
 def sc_kyiv(d, x, y, w, h):
@@ -245,6 +245,14 @@ def sc_mine(d, x, y, w, h):
     for i in range(4):
         cx = x + 12 + i * (w * 0.17)
         d.rectangle([cx, y + h * 0.66, cx + w * 0.14, y + h * 0.8], fill=[(200, 200, 204), (178, 34, 34), (18, 110, 110), (240, 240, 244)][i])
+    # evacuation buses leaving the camp
+    for i in range(2):
+        bx = x + w * (0.62 + i * 0.18)
+        by = y + h * 0.78
+        d.rectangle([bx - 14, by - 8, bx + 14, by + 4], fill=(240, 240, 244))
+        d.rectangle([bx - 12, by - 6, bx + 12, by - 2], fill=(120, 180, 225))
+        d.ellipse([bx - 10, by + 2, bx - 4, by + 8], fill=(30, 32, 40))
+        d.ellipse([bx + 4, by + 2, bx + 10, by + 8], fill=(30, 32, 40))
     # helicopter
     hx, hy = x + w * 0.76, y + h * 0.3
     d.ellipse([hx - 16, hy - 6, hx + 16, hy + 8], fill=(40, 48, 60))
@@ -278,17 +286,17 @@ def sc_hasan(d, x, y, w, h):
 
 def sc_btc(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(22, 26, 38))
-    # falling line (closes Dec 2-4 + 05:55 UTC snapshot)
-    vals = [58935, 52853, 45500, 44307]
+    # falling line (closes Dec 2-4 + Dec 5 intraday low)
+    vals = [58935, 52853, 45500, 40833]
     pts = []
     for i, v in enumerate(vals):
         px = x + 16 + i * (w - 44) / 3
-        py = y + 14 + (58935 - v) / (58935 - 41000) * (h - 30)
+        py = y + 14 + (58935 - v) / (58935 - 40000) * (h - 30)
         pts.append((px, py))
     d.line(pts, fill=(255, 90, 80), width=3)
     for px, py in pts:
         d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(255, 120, 110))
-    labels = ["$58.9K", "$52.9K", "$45.5K", "$44.3K"]
+    labels = ["$58.9K", "$52.9K", "$45.5K", "$40.8K"]
     f = font(SANSB, 8)
     for (px, py), lab in zip(pts, labels):
         d.text((px - tw(d, lab, f) / 2, py - 12), lab, font=f, fill=(255, 190, 180))
@@ -340,12 +348,15 @@ def sc_f1(d, x, y, w, h):
         lx = x + 20 + i * (w * 0.36)
         d.line([lx, y + h * 0.7, lx, y + h * 0.3], fill=(200, 205, 214), width=2)
         d.ellipse([lx - 7, y + h * 0.24, lx + 7, y + h * 0.32], fill=(255, 240, 190))
-    # car
+    # pole-sitter's car in Red Bull navy
     cx, cy = x + w * 0.4, y + h * 0.66
-    d.polygon([(cx - 44, cy), (cx - 16, cy - 9), (cx + 8, cy - 12), (cx + 30, cy - 5), (cx + 46, cy)], fill=(255, 128, 0))
-    d.polygon([(cx - 44, cy), (cx - 50, cy - 12), (cx - 36, cy - 12), (cx - 34, cy)], fill=(200, 100, 0))
+    d.polygon([(cx - 44, cy), (cx - 16, cy - 9), (cx + 8, cy - 12), (cx + 30, cy - 5), (cx + 46, cy)], fill=(30, 42, 96))
+    d.polygon([(cx - 44, cy), (cx - 50, cy - 12), (cx - 36, cy - 12), (cx - 34, cy)], fill=(178, 34, 34))
     d.ellipse([cx - 34, cy - 4, cx - 18, cy + 12], fill=(16, 18, 24))
     d.ellipse([cx + 20, cy - 4, cx + 36, cy + 12], fill=(16, 18, 24))
+    # P1 board
+    d.rectangle([x + w * 0.06, y + 4, x + w * 0.06 + 26, y + 18], fill=GOLD)
+    d.text((x + w * 0.06 + 5, y + 6), "P1", font=font(SANSB, 10), fill=(40, 32, 10))
     # marina towers
     for i in range(3):
         bx = x + w * 0.72 + i * 14
@@ -368,11 +379,15 @@ def sc_cricket(d, x, y, w, h):
     d.rectangle([bx - 4, by - 14, bx + 4, by], fill=(20, 24, 36))
     d.line([bx + 4, by - 12, bx + 18, by + 2], fill=(20, 24, 36), width=3)
     d.ellipse([bx + 20, by - 16, bx + 26, by - 10], fill=(255, 255, 255))
-    # trophy
-    tx, ty = x + w * 0.8, y + h * 0.62
+    # trophy lifted
+    tx, ty = x + w * 0.8, y + h * 0.56
     d.polygon([(tx - 10, ty), (tx + 10, ty), (tx + 6, ty + 12), (tx - 6, ty + 12)], fill=GOLD)
     d.line([tx, ty + 12, tx, ty + 18], fill=GOLD, width=3)
     d.line([tx - 7, ty + 18, tx + 7, ty + 18], fill=GOLD, width=3)
+    for a in (-40, -15, 10, 35):
+        ex = tx + 16 * math.cos(math.radians(a - 90))
+        ey = ty - 4 + 12 * math.sin(math.radians(a - 90))
+        d.line([tx, ty - 2, ex, ey], fill=(255, 220, 120), width=1)
 
 
 def sc_venezuela(d, x, y, w, h):
@@ -467,72 +482,72 @@ BIG = [
          scene=sc_f16,
          title="US F-16 down at Hormuz; pilot saved, Iran claims kill",
          body="The jet fell near the strait Friday night US time — Saturday in Iran. A drone boat saved the pilot, this war's second such rescue. Iran claims a SAM kill; US leans shootdown.",
-         why="Uncrewed rescue is a proven war tool — and a claimed shootdown lifts the Hormuz ladder.",
+         why="Uncrewed rescue is a proven war tool — a claimed shootdown lifts the ladder.",
          source="AP · Reuters · WSJ"),
-    dict(n=2, place="GAMBIA · ELECTION", status="OFFICIAL", badge="1.14M VOTERS",
+    dict(n=2, place="GAMBIA · ELECTION", status="CONFIRMED", badge="POLLS CLOSED",
          scene=sc_gambia,
-         title="Gambia votes with marbles: Barrow seeks a third term",
-         body="Polls 08:00–17:00 GMT at 1,773 stations; 1,146,474 voters drop a marble into a candidate's drum. Barrow faces Darboe and Bensouda; results due Sunday.",
-         why="A decade after Jammeh, a third-term bid tests whether Gambia's transition holds.",
-         source="IEC Gambia · Reuters"),
-    dict(n=3, place="KYIV · WAR", status="REPORTED", badge="2ND WAVE",
+         title="Gambia polls close; marble count under way",
+         body="Polls closed at 17:00 GMT after a high-turnout marble vote; counting at 1,773 stations is by hand, results due Sunday night. November survey: Barrow 37.9%, Darboe 24.2%.",
+         why="A third-term bid decided by plurality, with no runoff, tests whether Gambia's post-Jammeh transition holds.",
+         source="Reuters · IEC"),
+    dict(n=3, place="KYIV · WAR", status="CONFIRMED", badge="5 HURT",
          scene=sc_kyiv,
-         title="Kyiv under ballistic attack again overnight",
-         body="Russia hit Kyiv with ballistic missiles overnight into Saturday — a second wave after Friday evening's deadly strikes; alerts covered all 50 regions. Air Force toll pending.",
-         why="Back-to-back nights of ballistic attacks on the capital mark a winter escalation in Moscow's strike campaign.",
-         source="Kyiv officials · monitors"),
+         title="Five hurt as Kyiv hit again in second wave",
+         body="Renewed strikes Saturday morning wounded five in Kyiv, four hospitalized — a second wave after Friday's deadly attack; alerts covered all 50 regions.",
+         why="Back-to-back ballistic nights on the capital mark a winter escalation.",
+         source="Klitschko · DSNS · Reuters"),
 ]
 
 SMALL = [
-    dict(n=4, place="REKO DIQ · SECURITY", status="CONFIRMED", badge="20+ vs 3–4",
+    dict(n=4, place="REKO DIQ · SIEGE", status="CONFIRMED", badge="SIEGE OVER",
          scene=sc_mine,
-         title="Reko Diq hostages: rescue op under way",
-         body="Stormed late Friday; rescue op ran Saturday. Army: 3–4 held; BLF: 20+. Australia: 2 held.",
-         source="Reuters · CNN · Xinhua"),
-    dict(n=5, place="FORT HOOD · JUSTICE", status="DUE", badge="19:00 UTC",
+         title="Reko Diq siege ends: eight hostages killed",
+         body="SSG freed 1,000+ workers Saturday night and killed all seven attackers — eight hostages were murdered first.",
+         source="ISPR · AP · Reuters"),
+    dict(n=5, place="FORT HOOD", status="CONFIRMED", badge="EXECUTED",
          scene=sc_hasan,
-         title="Army to execute Hasan by firing squad",
-         body="13:00 CST (19:00 UTC): first US military execution since 1961; first firing squad since 1945. Second emergency plea filed.",
+         title="Hasan executed by firing squad at Fort Hood",
+         body="Pronounced dead 19:17 UTC, shot by 14 volunteer soldiers — first US military execution since 1961.",
          source="US Army · AP"),
-    dict(n=6, place="GLOBAL · CRYPTO", status="CONFIRMED", badge="−15% · $44.3K",
+    dict(n=6, place="GLOBAL · CRYPTO", status="CONFIRMED", badge="−13.8% · $41.4K",
          scene=sc_btc,
-         title="Bitcoin hits $42K low, weakest since Feb 2024",
-         body="BTC $44,307 at 05:55 UTC, off a $42K overnight low; $3.8B liquidated in 24h. Ether $1,388.",
-         source="Finnhub · CoinGecko"),
+         title="Bitcoin crashes to $40.8K, lowest since 2024",
+         body="BTC hit $40,833 intraday, $41,400 at 13:05 UTC — down 13.8% (Reuters). $4.3B liquidated in 24h; Ether $1,284.",
+         source="Reuters · Finnhub"),
     dict(n=7, place="FIJI · DISASTER", status="OFFICIAL", badge="M6.4",
          scene=sc_fiji,
          title="M6.4 quake strikes south of Fiji",
          body="A magnitude-6.4 quake struck south of Fiji on Saturday (USGS). No tsunami threat.",
          source="USGS"),
-    dict(n=8, place="ABU DHABI · F1", status="DUE", badge="14:00 UTC",
+    dict(n=8, place="ABU DHABI · F1", status="CONFIRMED", badge="MAIDEN POLE",
          scene=sc_f1,
-         title="F1 finale qualifying: pole fight under lights",
-         body="Qualifying 14:00 UTC. Antonelli already champion; Russell (282), Norris, Verstappen fight for third.",
-         source="F1 · FIA"),
-    dict(n=9, place="SYDNEY · CRICKET", status="DUE", badge="FINAL 08:20 UTC",
+         title="Hadjar takes maiden pole in Abu Dhabi finale",
+         body="Hadjar beat champion Antonelli to a first F1 pole, 1:23.956 — first Red Bull pole not by Verstappen since 2023.",
+         source="F1 · RacingNews365"),
+    dict(n=9, place="SYDNEY · CRICKET", status="CONFIRMED", badge="1 WICKET",
          scene=sc_cricket,
-         title="WBBL final: Sixers host Scorchers",
-         body="19:20 local (08:20 UTC), North Sydney Oval. Hosts Sixers 9–1 this season; Scorchers chase a second title.",
-         source="Cricket Australia"),
+         title="One-wicket win gives Sixers third WBBL title",
+         body="124/9 beat 123/9 with a ball to spare. Gardner (3-15, 40) was player of match and series — a WBBL first.",
+         source="AAP · ESPNcricinfo"),
     dict(n=10, place="GUANARE · POLITICS", status="REPORTED", badge="FIRST RALLY",
          scene=sc_venezuela,
          title="González joins Machado at Coromoto pilgrimage",
          body="Opposition leaders rally together Saturday, first mass gathering since González returned Thursday.",
          source="Reuters · EFE"),
-    dict(n=11, place="YORK · SNOOKER", status="DUE", badge="3 CHINESE IN SF",
+    dict(n=11, place="YORK · SNOOKER", status="CONFIRMED", badge="FINAL SET",
          scene=sc_snooker,
-         title="UK Championship semis: Trump vs the Chinese trio",
-         body="Trump–Chang 13:00 UTC, Wu–Zhang 19:00 UTC. Chang beat Williams 6–0 Friday; Trump beat O'Sullivan 6–4.",
-         source="WST"),
+         title="Trump and Wu set up UK final; Wu takes No.1",
+         body="Trump beat Chang 6-4 from 4-3 down; Wu beat Zhang 6-4 to become world No.1. They meet in Sunday's final.",
+         source="WST · Sky Sports"),
     dict(n=12, place="ISRAEL · POLITICS", status="REPORTED", badge="DEADLINE SUN", badge_top=True,
          scene=sc_knesset,
-         title="Eisenkot races Sunday deadline to form government",
+         title="Eisenkot races Sunday deadline on government",
          body="Netanyahu 53, Eisenkot 48, Arab parties 19 — 61 needed. UTJ (7 seats) holds the balance.",
          source="Times of Israel"),
-    dict(n=13, place="VANDENBERG · SPACE", status="DUE", badge="19:48 UTC",
+    dict(n=13, place="VANDENBERG", status="CONFIRMED", badge="LIFTOFF 21:00",
          scene=sc_falcon,
-         title="Falcon 9 to lift NRO spy constellation",
-         body="NROL-132 window 19:48–22:48 UTC — 16th batch of the NRO's proliferated spy constellation. Booster's 21st flight.",
+         title="Falcon 9 lifts NRO spy constellation batch",
+         body="NROL-132 lifted off 21:00 UTC — 16th batch of the NRO's spy constellation. Booster's 21st flight.",
          source="SpaceX · NRO"),
 ]
 
@@ -647,18 +662,18 @@ ALSO = [
     ("SOUTH KOREA · POLITICS", "Interior nominee Han reported over omitted degree", "AJP"),
     ("RIYADH · DEFENCE", "Coalition: Houthi missile intercepted, 3rd night", "SPA/Reuters"),
     ("GLOBAL · ENVIRONMENT", "World Soil Day: UN urges soil-health action", "UN/FAO"),
-    ("ENGLAND · FOOTBALL", "Chelsea v Liverpool 12:30 UTC tops Saturday card", "Premier League"),
-    ("ABU DHABI · MOTORSPORT", "F2 sprint race due Saturday at Yas Marina", "FIA F2"),
+    ("ENGLAND · FOOTBALL", "Chelsea beat 10-man Liverpool 3-0 to go sixth", "Premier League"),
+    ("ABU DHABI · MOTORSPORT", "F2 sprint: Beganovic wins; Dunne leads Tsolov by 4", "FIA F2"),
     ("ASIA · MARKETS", "Chip week: Kospi +6.6% on week, Friday −5.0%", "AJP"),
-    ("GLOBAL · CRYPTO", "Ether $1,388 at 04:10 UTC in Bitcoin rout", "CoinGecko"),
+    ("GLOBAL · CRYPTO", "Ether $1,284 at 16:15 UTC in Bitcoin rout", "AltVerdict"),
     ("HORMUZ · SHIPPING", "Tanker explodes during ship-to-ship transfer", "IRNA"),
     ("HORMUZ · WAR", "NYT: Iran hit 15 US-escorted ships in two weeks", "AJP"),
     ("INDIA · SECURITY", "Modi at DGP/IGP conference, IISER Tirupati", "PTI"),
     ("YEMEN · WAR", "Coalition strikes reported on Al-Bayda telecom sites", "Local media"),
     ("INDIA · ELECTIONS", "Special voter camps open today, 173,730 stations", "PTI"),
     ("JERUSALEM · POLITICS", "UTJ rabbis weigh Eisenkot offer; answer by Sunday", "ToI"),
-    ("SNOOKER · WORLD NO.1", "Wu Yize becomes world No.1 by reaching the final", "WST"),
-    ("GLOBAL · CRYPTO", "Fear & Greed at 9, “extreme fear”; $3.7B liquidated", "Alternative.me"),
+    ("SNOOKER · WORLD NO.1", "Wu Yize becomes world No.1, passing Zhao Xintong", "WST"),
+    ("GLOBAL · CRYPTO", "$4.3B liquidated in 24h; Fear & Greed at 9", "CoinGlass"),
     ("SNOOKER · FAIR PLAY", "Murphy called a foul on himself in QF loss", "TNT"),
 ]
 
@@ -685,10 +700,10 @@ def also_block(d, x, y, w, h):
 
 DATE_CHECK = (
     "EARLIER — NOT COUNTED:  Fri 4 Dec: Bolton jailed · Sarov toll 5 (Thu eve, revealed Fri) · Papua toll 62 · Tunisia boat 23 dead · "
-    "Tesla China rollout · King Charles AI principles · Cuba leaflet flight · EU shadow-fleet Paris · Kyiv Friday toll (2 dead, 11–12 hurt) · "
-    "Gardner award · Modi Tirupati rally · Glassnode losses · Nikkei −2.7% · Reko Diq first blast (Fri 22:45 PKT; hostage crisis Sat).  "
+    "Tesla China rollout · King Charles AI principles · Cuba leaflet flight · Kyiv Friday toll (2 dead, 11–12 hurt) · "
+    "Gardner award · Modi Tirupati rally · Glassnode losses · Nikkei −2.7% · Reko Diq first blast (Fri 22:45 PKT; siege + rescue Sat).  "
     "Thu 3 Dec: González return · India quota bills passed.  Sudan Blue Nile: Nov 25–Dec 4.\n"
-    "FUTURE — NOT COUNTED:  Sun 6 Dec: Gambia results · F1 race · Eisenkot deadline · snooker final · WBBL reserve day.  "
+    "FUTURE — NOT COUNTED:  Sun 6 Dec: Gambia results · F1 race · F2 feature race · Eisenkot deadline · snooker final · WBBL reserve day.  "
     "Later: OneWeb 21 (7 Dec) · Fed decision (9 Dec) · Huang hearing (10 Dec).\n"
     "HOUR NOT PROVEN — NOT COUNTED:  Gaza shelling single-source report · Okinawa off-base rules report · Starship Flight 16 date · "
     "recycled Nov 28 drone tallies (141/162, 1,246 downed).  "
@@ -696,8 +711,8 @@ DATE_CHECK = (
 )
 
 HOW_SURE = (
-    "HOW SURE:  OFFICIAL authority/data · CONFIRMED 2+ outlets or live feeds · REPORTED single outlet/monitor · CLAIM one side, unverified · "
-    "DUE scheduled today (UTC), outcome pending.  Prices: Finnhub 05:55 UTC."
+    "HOW SURE:  OFFICIAL authority/data · CONFIRMED 2+ outlets or live feeds · REPORTED single outlet/monitor · CLAIM one side, unverified.  "
+    "Final edition: every scheduled event of 5 Dec had finished.  Prices: Reuters 13:05 UTC, Finnhub."
 )
 
 
@@ -706,7 +721,7 @@ def date_check(d, x, y, w, h):
     d.text((x + 9, y + 5), "DATE CHECK — ONLY 5 DECEMBER COUNTS", font=font(SANSB, 10), fill=DRED)
     ty = y + 20
     for para in DATE_CHECK.split("\n"):
-        ty = draw_wrap(d, x + 9, ty, para, font(SANS, 8.4), (66, 40, 40), w - 18, 10.5)
+        ty = draw_wrap(d, x + 9, ty, para, font(SANS, 8.1), (66, 40, 40), w - 18, 10)
 
 
 def main():

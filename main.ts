@@ -1,8 +1,8 @@
-// Entry program for make.fun news-image-20261205 (v2).
-// Copies the pre-rendered frontpage image to the output directory.
-// The image itself is generated deterministically by tools/make_image.py
-// (Pillow, no network); this program only delivers the finished file.
-// Runs under Node 22 (the runtime main.ts selects in this kit).
+// Entry program for make.fun news-image-20261205 (v3).
+// Delivers the pre-rendered frontpage image to the output directory.
+// The image is generated deterministically by tools/make_image.py
+// (Pillow, no network); this program only copies the finished file
+// after checking it is a non-empty PNG. Runs under Node 22.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
